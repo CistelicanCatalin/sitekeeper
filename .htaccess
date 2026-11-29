@@ -1,0 +1,5 @@
+# Keep configuration, schema and docs out of reach of the browser.
+<FilesMatch "^(config(\.example)?\.php|schema\.sql|README\.md|LICENSE|Dockerfile|docker-compose\.yml|\.env.*)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

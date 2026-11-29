@@ -1,0 +1,46 @@
+# docker compose up -d   then open http://localhost:8080 and create your account.
+# Change the passwords below before running this anywhere public.
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: sitekeeper
+      MARIADB_USER: sitekeeper
+      MARIADB_PASSWORD: change-me
+      MARIADB_ROOT_PASSWORD: change-me-too
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment: &env
+      SK_DB_HOST: db
+      SK_DB_NAME: sitekeeper
+      SK_DB_USER: sitekeeper
+      SK_DB_PASSWORD: change-me
+      SK_BASE_URL: http://localhost:8080
+      SK_TIMEZONE: Europe/Bucharest
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Runs the checks every minute, using the same image.
+  scheduler:
+    build: .
+    restart: unless-stopped
+    environment: *env
+    command: ["sh", "-c", "while true; do php /var/www/html/cron.php; sleep 60; done"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:
