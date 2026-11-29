@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      placeholder: |
+        1. Add a monitor for …
+        2. …
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is SiteKeeper installed?
+      options:
+        - Shared hosting with cron
+        - VPS or own server
+        - Docker
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: SiteKeeper, PHP and MySQL/MariaDB versions. All three are listed under Settings → About.
+      placeholder: SiteKeeper 1.0.0 · PHP 8.3 · MariaDB 11.4
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or log output
+      description: Anything from the Activity page, the PHP error log or the browser console. Remove passwords and tokens first.
+      render: text

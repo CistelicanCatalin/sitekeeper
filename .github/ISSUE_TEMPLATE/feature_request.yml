@@ -1,0 +1,36 @@
+name: Feature idea
+description: Suggest something SiteKeeper should do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. Ideas from people who actually look after websites shape what gets built next.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation or problem, in your own words. For example "I want to know when a client's contact form stops sending mail."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you imagine SiteKeeper solving it. Rough is fine.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Checks (uptime, SSL, domain, WordPress…)
+        - Alerts and notifications
+        - Clients, reports or status pages
+        - Incidents and maintenance
+        - Installation, Docker or hosting
+        - Interface
+        - Something else
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you use for this today?
+      description: Optional. Another tool, a script, nothing at all.

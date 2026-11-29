@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup questions
+    url: https://github.com/CistelicanCatalin/sitekeeper#install-on-regular-hosting
+    about: Installation steps for shared hosting and Docker are in the README.

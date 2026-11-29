@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="SiteKeeper overview" src="docs/overview.jpg" width="100%">
+  <img alt="SiteKeeper: keep every client website in check" src="docs/hero.jpg" width="100%">
 </p>
 
 ## Why
@@ -43,6 +43,8 @@ If you maintain twenty client sites, you end up paying for an uptime service, a 
 - Email (SMTP or PHP mail), Telegram and webhooks (Slack, Discord, n8n, Zapier, your own endpoint)
 
 ## Screenshots
+
+<img alt="Monitors overview" src="docs/overview.jpg" width="100%">
 
 | Site detail | Client |
 |---|---|
@@ -117,9 +119,15 @@ Raw checks are kept for 90 days by default; daily summaries are kept for good, s
 
 Replace the files, keep `config.php`. Database changes, when there are any, are listed in the release notes.
 
+## Ideas and feedback
+
+Missing a check, a notification channel or something for your clients? [Open an issue](https://github.com/CistelicanCatalin/sitekeeper/issues/new/choose): there is a short form for ideas and one for bugs. What gets built next follows what people ask for.
+
+If SiteKeeper is useful to you, a star on the repo helps other people find it.
+
 ## Contributing
 
-Issues and pull requests are welcome. Keep it dependency-free: plain PHP, plain CSS, a little JavaScript.
+Pull requests are welcome. Keep it dependency-free: plain PHP, plain CSS, a little JavaScript.
 
 ## License
 
